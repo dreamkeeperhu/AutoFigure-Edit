@@ -1,0 +1,73 @@
+AutoFigure-Edit 项目构建计划
+根据 README_ZH.md 的说明，在本地构建 AutoFigure-Edit 项目。
+
+项目概述
+AutoFigure-Edit 是 AutoFigure 的下一代版本（ICLR 2026），能将论文的方法部分自动转化为完全可编辑的 SVG 插图。该项目包含：
+
+autofigure2.py — 主管线脚本（93KB）
+server.py — FastAPI 后端服务器
+web/ — 前端界面（含 SVG 编辑器）
+requirements.txt — Python 依赖
+User Review Required
+IMPORTANT
+
+API Key 配置：项目运行需要 LLM Provider 的 API Key（支持 OpenRouter 或 Bianxie）。请确认你有可用的 API Key。
+
+IMPORTANT
+
+SAM3 安装选项：SAM3 可以:
+
+本地安装 — 需要 Python 3.12+、PyTorch 2.7+、CUDA 12.6（GPU）
+API 模式 — 使用 fal.ai 或 Roboflow（推荐免费的 Roboflow）API，无需本地安装 SAM3
+请确认你希望使用哪种方式？如果你没有符合要求的 GPU，建议选择 API 模式。
+
+WARNING
+
+PyTorch/CUDA 版本：requirements.txt 要求 torch>=2.1 和 torchvision>=0.16。如果你的系统没有 NVIDIA GPU 或 CUDA，将安装 CPU 版本的 PyTorch，SAM3 本地模式可能无法使用。
+
+构建步骤
+1. 克隆仓库
+bash
+cd c:\Users\Hu\Desktop\画图
+git clone https://github.com/ResearAI/AutoFigure-Edit.git .
+将仓库直接克隆到 画图 目录下。
+
+2. 创建虚拟环境
+bash
+cd c:\Users\Hu\Desktop\画图
+python -m venv venv
+.\venv\Scripts\activate
+3. 安装核心依赖
+bash
+pip install -r requirements.txt
+核心依赖包括：
+
+包名	版本	用途
+fastapi	≥0.110	Web 服务器框架
+uvicorn	≥0.24	ASGI 服务器
+torch	≥2.1	ML 框架
+torchvision	≥0.16	视觉工具
+openai	≥1.0	LLM API 调用
+Pillow	≥10.0	图像处理
+lxml / cairosvg / svglib	—	SVG 处理
+4. 安装 SAM3（可选，仅本地模式需要）
+bash
+cd c:\Users\Hu\Desktop\画图
+git clone https://github.com/facebookresearch/sam3.git
+cd sam3
+pip install -e .
+5. 验证安装
+启动 Web 服务器：
+
+bash
+cd c:\Users\Hu\Desktop\画图
+python server.py
+然后访问 http://localhost:8000 验证 Web 界面。
+
+Verification Plan
+Automated Tests
+执行 python -c "import fastapi; import uvicorn; import torch; import PIL; print('Core imports OK')" 验证核心依赖
+执行 python server.py 启动服务器，用浏览器访问 http://localhost:8000 验证 Web 界面加载
+Manual Verification
+确认项目文件结构完整（autofigure2.py, server.py, web/ 目录等）
+在浏览器中打开 http://localhost:8000 确认配置页面正常显示
